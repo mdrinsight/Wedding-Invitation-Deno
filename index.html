@@ -82,49 +82,6 @@
       z-index: 60;
     }
 
-    .butterfly-container {
-      position: absolute;
-      pointer-events: none;
-      z-index: 1000;
-      perspective: 500px;
-    }
-    .butterfly {
-      position: relative;
-      width: 32px;
-      height: 32px;
-      transform-style: preserve-3d;
-    }
-    .wing {
-      position: absolute;
-      width: 16px;
-      height: 24px;
-      border-radius: 50% 50% 20% 40%;
-      background: linear-gradient(135deg, #E11D48, #FF7F00);
-      box-shadow: 0 0 8px rgba(225, 29, 72, 0.7);
-      transform-origin: right center;
-      animation: flap-left 0.15s infinite ease-in-out alternate;
-    }
-    .wing.right {
-      left: 16px;
-      border-radius: 50% 50% 40% 20%;
-      transform-origin: left center;
-      animation: flap-right 0.15s infinite ease-in-out alternate;
-    }
-    @keyframes flap-left {
-      0% { transform: rotateY(0deg); }
-      100% { transform: rotateY(65deg); }
-    }
-    @keyframes flap-right {
-      0% { transform: rotateY(0deg); }
-      100% { transform: rotateY(-65deg); }
-    }
-
-    .flying-heart {
-      position: absolute;
-      pointer-events: none;
-      z-index: 1000;
-    }
-
     .gsap-animate-target {
       will-change: transform, opacity;
     }
@@ -133,8 +90,8 @@
 
 <body class="text-stone-800 font-royal overflow-x-hidden m-0 p-0 select-none w-full min-h-screen">
 
-  <!-- SYSTEM FALLBACK LEAF CANVAS FLUID LAYER -->
-  <canvas id="floral-maxima-canvas" class="fixed inset-0 pointer-events-none z-40 w-full h-full"></canvas>
+  <!-- PERFORMANCE OPTIMIZED GPU CANVAS INTEGRATION LAYER FOR BLING EFFECTS -->
+  <canvas id="fx-particle-canvas" class="fixed inset-0 pointer-events-none z-40 w-full h-full"></canvas>
 
   <!-- DIWALI SPARKLE OPENING LOADING SCREEN OVERLAY -->
   <div id="welcome-gate" class="fixed inset-0 z-50 bg-[#150002] flex flex-col items-center justify-center text-center p-6 h-full w-full overflow-hidden">
@@ -194,12 +151,11 @@
             <p class="font-serif text-xs md:text-base text-creamGlow/80 italic font-medium">B.Tech, Principal AI System Architect</p>
           </div>
 
-          <!-- DYNAMIC MULTI-COLOR HEART BURST TRIGGER -->
+          <!-- OPTIMIZED MULTI-COLOR HEART TRIGGER (TEXT REMOVED) -->
           <div class="flex items-center justify-center space-x-4 my-4 relative">
             <div class="h-[1px] bg-gradient-to-r from-transparent to-royalGold w-20 md:w-32"></div>
-            <button id="royal-heart-trigger" class="w-16 h-16 flex flex-col items-center justify-center bg-gradient-to-br from-crimsonFestive to-maroonDeep rounded-full border-2 border-goldBright shadow-[0_0_20px_rgba(252,209,22,0.6)] focus:outline-none transition-transform active:scale-90 z-40 group cursor-pointer">
+            <button id="royal-heart-trigger" class="w-14 h-14 flex items-center justify-center bg-gradient-to-br from-crimsonFestive to-maroonDeep rounded-full border-2 border-goldBright shadow-[0_0_20px_rgba(252,209,22,0.6)] focus:outline-none transition-transform active:scale-90 z-40 group cursor-pointer">
               <i class="fa-solid fa-heart text-goldBright text-xl group-hover:scale-110 transition-transform animate-pulse"></i>
-              <span class="text-[7px] text-white/80 font-black tracking-tighter uppercase block -mt-0.5">TAP CLR</span>
             </button>
             <div class="h-[1px] bg-gradient-to-l from-transparent to-royalGold w-20 md:w-32"></div>
           </div>
@@ -462,7 +418,160 @@
     let sfxEnabled = true;
     let fallbackOscillatorCtx = null;
     let lastWidthOrientation = window.innerWidth;
-    const heartColors = ['#E11D48', '#EC4899', '#D946EF', '#A855F7', '#FCD116', '#FF7F00'];
+    const colorSpectrum = ['#E11D48', '#EC4899', '#D946EF', '#A855F7', '#FCD116', '#FF7F00'];
+
+    // SINGLE HIGH PERFORMANCE INSTANCED CANVAS ARRAY MODEL
+    const fxCanvas = document.getElementById('fx-particle-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    
+    let canvasParticlesArray = [];
+
+    function resizeGlobalFXCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== lastWidthOrientation) {
+        lastWidthOrientation = window.innerWidth;
+        resizeGlobalFXCanvas();
+      }
+    });
+    resizeGlobalFXCanvas();
+
+    // LEAF & FLOWER PETAL MODEL
+    class FallingPetal {
+      constructor(isInitialLoad) {
+        this.resetState(isInitialLoad);
+      }
+      resetState(topSpawn) {
+        this.x = Math.random() * fxCanvas.width;
+        this.y = topSpawn ? Math.random() * -fxCanvas.height : -20;
+        this.size = Math.random() * 6 + 4;
+        this.speedY = Math.random() * 0.8 + 0.5;
+        this.speedX = Math.random() * 0.8 - 0.4;
+        this.angle = Math.random() * Math.PI * 2;
+        this.angleSpeed = Math.random() * 0.02 - 0.01;
+        this.color = Math.random() < 0.5 ? '#FF7F00' : '#FFC800';
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.angle) * 0.2;
+        this.angle += this.angleSpeed;
+        if (this.y > fxCanvas.height + 20) this.resetState(false);
+      }
+      draw() {
+        fxCtx.save();
+        fxCtx.translate(this.x, this.y);
+        fxCtx.rotate(this.angle);
+        fxCtx.fillStyle = this.color;
+        fxCtx.beginPath();
+        fxCtx.moveTo(0, 0);
+        fxCtx.quadraticCurveTo(-this.size, this.size/1.5, 0, this.size);
+        fxCtx.quadraticCurveTo(this.size, this.size/1.5, 0, 0);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+    }
+
+    // CANVAS VECTOR HEART EXPLOSION OBJECT MODEL
+    class BurstHeart {
+      constructor(startX, startY, color) {
+        this.x = startX;
+        this.y = startY;
+        this.color = color;
+        this.size = Math.random() * 12 + 8;
+        
+        const velocityAngle = Math.random() * Math.PI * 2;
+        const velocityMagnitude = Math.random() * 4 + 2;
+        this.vx = Math.cos(velocityAngle) * velocityMagnitude;
+        this.vy = Math.sin(velocityAngle) * velocityMagnitude - 2; // slight upward drift bias
+        
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.01;
+        this.scale = 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.05; // slight clean drop gravity
+        this.alpha -= this.decay;
+        if (this.alpha < 0) this.alpha = 0;
+      }
+      draw() {
+        if (this.alpha <= 0) return;
+        fxCtx.save();
+        fxCtx.translate(this.x, this.y);
+        fxCtx.globalAlpha = this.alpha;
+        fxCtx.fillStyle = this.color;
+        
+        // Native High Speed Vector Canvas Mathematical Equation Formula for drawing raw Hearts
+        fxCtx.beginPath();
+        fxCtx.moveTo(0, 0);
+        fxCtx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, +this.size/3, 0, this.size);
+        fxCtx.bezierCurveTo(this.size, +this.size/3, this.size/2, -this.size/2, 0, 0);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+    }
+
+    // HIGH CONTRAST CANVAS BUTTERFLY VECTOR ENTITY MODEL
+    class BurstButterfly {
+      constructor(startX, startY, color) {
+        this.x = startX;
+        this.y = startY;
+        this.color = color;
+        this.size = Math.random() * 10 + 8;
+        
+        this.vx = Math.random() * 6 - 3;
+        this.vy = Math.random() * -5 - 3;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.012 + 0.008;
+        this.wingFlapPhase = Math.random() * 10;
+      }
+      update() {
+        this.x += this.vx + Math.sin(this.wingFlapPhase) * 0.4;
+        this.y += this.vy;
+        this.wingFlapPhase += 0.4;
+        this.alpha -= this.decay;
+        if (this.alpha < 0) this.alpha = 0;
+      }
+      draw() {
+        if (this.alpha <= 0) return;
+        fxCtx.save();
+        fxCtx.translate(this.x, this.y);
+        fxCtx.globalAlpha = this.alpha;
+        
+        const wingStretch = Math.abs(Math.sin(this.wingFlapPhase));
+        fxCtx.fillStyle = this.color;
+
+        // Left wing component shape
+        fxCtx.beginPath();
+        fxCtx.ellipse(-this.size/2 * wingStretch, -this.size/4, this.size/2 * wingStretch, this.size/3, Math.PI/4, 0, Math.PI * 2);
+        fxCtx.fill();
+
+        // Right wing component shape
+        fxCtx.beginPath();
+        fxCtx.ellipse(this.size/2 * wingStretch, -this.size/4, this.size/2 * wingStretch, this.size/3, -Math.PI/4, 0, Math.PI * 2);
+        fxCtx.fill();
+        
+        fxCtx.restore();
+      }
+    }
+
+    // THE CENTRAL ANIMATION REFRESH MOTOR LOOP
+    function completeUnifiedFXLoop() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      
+      // Filter out dead particles inline instantly
+      canvasParticlesArray = canvasParticlesArray.filter(p => {
+        p.update();
+        p.draw();
+        return p.alpha === undefined || p.alpha > 0;
+      });
+
+      requestAnimationFrame(completeUnifiedFXLoop);
+    }
+    requestAnimationFrame(completeUnifiedFXLoop);
 
     function compileSafeSFXChime(pitch, type, longevity) {
       if (!sfxEnabled) return;
@@ -487,7 +596,7 @@
       } catch (e) {}
     }
 
-    // SPARKLE LOAD OVERLAY SCREEN
+    // WELCOME SCREEN SPARK GENERATION SUB-ENGINE
     const sparkleBox = document.getElementById('sparkle-fountain-box');
     let sparkleInterval;
 
@@ -522,7 +631,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      sparkleInterval = setInterval(spawnSparkleParticle, 30);
+      sparkleInterval = setInterval(spawnSparkleParticle, 35);
 
       gsap.timeline()
         .to("#welcome-center-panel", { opacity: 1, duration: 0.4 })
@@ -531,69 +640,6 @@
         .fromTo("#welcome-text", { opacity: 0, scale: 0.95 }, { opacity: 0.9, scale: 1, duration: 1.4, ease: "power2.out" }, "-=0.8")
         .fromTo("#welcome-btn-wrap", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, "-=0.8");
     });
-
-    const floralCanvas = document.getElementById('floral-maxima-canvas');
-    const floralCtx = floralCanvas.getContext('2d');
-    let dynamicPetalPool = [];
-
-    function resizeFloralCanvasFrame() {
-      floralCanvas.width = window.innerWidth;
-      floralCanvas.height = window.innerHeight;
-    }
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth !== lastWidthOrientation) {
-        lastWidthOrientation = window.innerWidth;
-        resizeFloralCanvasFrame();
-      }
-    });
-
-    class ElegantVividPetal {
-      constructor() {
-        this.rebuildPetalState();
-        this.y = Math.random() * -floralCanvas.height;
-      }
-      rebuildPetalState() {
-        this.x = Math.random() * floralCanvas.width;
-        this.y = -20;
-        this.size = Math.random() * 8 + 5;
-        this.vY = Math.random() * 1.0 + 0.6;
-        this.vX = Math.random() * 1.2 - 0.6;
-        this.rotation = Math.random() * 360;
-        this.rSpeed = Math.random() * 1.5 - 0.75;
-        this.swingTimeline = Math.random() * 100;
-        this.swingSpeed = Math.random() * 0.02 + 0.01;
-        this.color = Math.random() < 0.5 ? '#FF7F00' : '#FFC800';
-      }
-      update() {
-        this.y += this.vY;
-        this.swingTimeline += this.swingSpeed;
-        this.x += this.vX + Math.sin(this.swingTimeline) * 0.3;
-        this.rotation += this.rSpeed;
-        if (this.y > floralCanvas.height + 20) this.rebuildPetalState();
-      }
-      draw() {
-        floralCtx.save();
-        floralCtx.translate(this.x, this.y);
-        floralCtx.rotate((this.rotation * Math.PI) / 180);
-        floralCtx.fillStyle = this.color;
-        floralCtx.beginPath();
-        floralCtx.moveTo(0, 0);
-        floralCtx.quadraticCurveTo(-this.size, this.size/1.5, 0, this.size);
-        floralCtx.quadraticCurveTo(this.size, this.size/1.5, 0, 0);
-        floralCtx.fill();
-        floralCtx.restore();
-      }
-    }
-
-    function loopFloralFrameRender() {
-      floralCtx.clearRect(0, 0, floralCanvas.width, floralCanvas.height);
-      for (let i = 0; i < dynamicPetalPool.length; i++) {
-        dynamicPetalPool[i].update();
-        dynamicPetalPool[i].draw();
-      }
-      requestAnimationFrame(loopFloralFrameRender);
-    }
 
     const gateOpenBtn = document.getElementById('gate-open-trigger');
     const welcomeGateShield = document.getElementById('welcome-gate');
@@ -604,15 +650,16 @@
       clearInterval(sparkleInterval);
       compileSafeSFXChime(523.25, 'sine', 1.0);
 
-      resizeFloralCanvasFrame();
-      dynamicPetalPool = Array.from({ length: 30 }, () => new ElegantVividPetal());
-      loopFloralFrameRender();
+      resizeGlobalFXCanvas();
+      
+      // Inject standard lightweight background petals to global pool
+      for (let i = 0; i < 25; i++) {
+        canvasParticlesArray.push(new FallingPetal(true));
+      }
 
-      // Show layout invisibly first to eliminate viewport jumping
       mainInvitationScroller.classList.remove('hidden');
       audioDashboardWidget.classList.remove('hidden');
 
-      // Seamless swap sequence to ensure zero white-flash flickering
       gsap.timeline({
         onComplete: () => {
           welcomeGateShield.style.display = 'none';
@@ -622,132 +669,73 @@
       .to(welcomeGateShield, {
         opacity: 0,
         y: -30,
-        duration: 0.6,
+        duration: 0.5,
         ease: "power2.inOut"
       })
       .to(mainInvitationScroller, {
         opacity: 1,
-        duration: 0.5,
-        ease: "power1.out"
-      }, "-=0.3")
+        duration: 0.4
+      }, "-=0.2")
       .fromTo("#hero-banner-pane", { 
-        y: 30,
+        y: 25,
         opacity: 0
       }, { 
         y: 0, 
         opacity: 1, 
-        duration: 0.7, 
+        duration: 0.6, 
         ease: "power3.out" 
-      }, "-=0.4");
+      }, "-=0.3");
     });
 
+    // LAG FREE CENTRAL HIGH CONTRAST MATRIMONIAL HEART TRIGGER
     const royalHeartTrigger = document.getElementById('royal-heart-trigger');
-    royalHeartTrigger.addEventListener('click', () => {
-      compileSafeSFXChime(587.33, 'triangle', 0.6);
+    royalHeartTrigger.addEventListener('click', (event) => {
+      compileSafeSFXChime(587.33, 'triangle', 0.5);
       
-      const rect = royalHeartTrigger.getBoundingClientRect();
-      const clickX = rect.left + (rect.width / 2);
-      const clickY = rect.top + (rect.height / 2) + window.scrollY;
+      // Fetch safe coordinates relative to total window layer
+      const absoluteX = event.clientX;
+      const absoluteY = event.clientY;
 
-      for (let i = 0; i < 14; i++) {
-        const container = document.createElement('div');
-        container.className = 'butterfly-container';
-        container.innerHTML = '<div class="butterfly"><div class="wing"></div><div class="wing right"></div></div>';
-        
-        const randomColor = heartColors[Math.floor(Math.random() * heartColors.length)];
-        container.querySelectorAll('.wing').forEach(w => {
-          w.style.background = `linear-gradient(135deg, ${randomColor}, #FFFDF2)`;
-          w.style.boxShadow = `0 0 10px ${randomColor}`;
-        });
-
-        container.style.left = clickX + 'px';
-        container.style.top = clickY + 'px';
-        document.body.appendChild(container);
-
-        gsap.to(container, {
-          x: (Math.random() * 400 - 200),
-          y: -(Math.random() * 450 + 200),
-          rotation: (Math.random() * 360 - 180),
-          scale: (Math.random() * 0.7 + 0.5),
-          opacity: 0,
-          duration: Math.random() * 1.5 + 1.5,
-          ease: "power2.out",
-          onComplete: () => container.remove()
-        });
+      // Spawn optimized butterfly canvas profiles
+      for (let i = 0; i < 8; i++) {
+        const pickedColor = colorSpectrum[Math.floor(Math.random() * colorSpectrum.length)];
+        canvasParticlesArray.push(new BurstButterfly(absoluteX, absoluteY, pickedColor));
       }
 
-      for (let j = 0; j < 20; j++) {
-        const heart = document.createElement('i');
-        const assignedColor = heartColors[Math.floor(Math.random() * heartColors.length)];
-        
-        heart.className = 'fa-solid fa-heart flying-heart text-lg md:text-xl';
-        heart.style.color = assignedColor;
-        heart.style.filter = `drop-shadow(0 0 8px ${assignedColor})`;
-        heart.style.left = clickX + 'px';
-        heart.style.top = clickY + 'px';
-        document.body.appendChild(heart);
-
-        gsap.to(heart, {
-          x: (Math.random() * 450 - 225),
-          y: -(Math.random() * 400 + 250),
-          scale: Math.random() * 1.4 + 0.6,
-          rotation: Math.random() * 120 - 60,
-          opacity: 0,
-          duration: Math.random() * 1.2 + 1.2,
-          ease: "power1.out",
-          onComplete: () => heart.remove()
-        });
+      // Spawn optimized heart structures directly to canvas array
+      for (let j = 0; j < 12; j++) {
+        const pickedColor = colorSpectrum[Math.floor(Math.random() * colorSpectrum.length)];
+        canvasParticlesArray.push(new BurstHeart(absoluteX, absoluteY, pickedColor));
       }
     });
 
+    // LAG FREE MYSTICAL WAND FRAME MODULE REVELATION 
     const butterflyRevealShield = document.getElementById('butterfly-reveal-shield');
     const hiddenMuhurthamDetails = document.getElementById('hidden-muhurtham-details');
 
     butterflyRevealShield.addEventListener('click', (event) => {
-      compileSafeSFXChime(659.25, 'triangle', 0.8);
+      compileSafeSFXChime(659.25, 'triangle', 0.6);
       
-      const rect = butterflyRevealShield.getBoundingClientRect();
-      const clickX = event.clientX - rect.left;
-      const clickY = event.clientY - rect.top;
+      const absoluteX = event.clientX;
+      const absoluteY = event.clientY;
 
-      for (let b = 0; b < 16; b++) {
-        const container = document.createElement('div');
-        container.className = 'butterfly-container';
-        container.innerHTML = '<div class="butterfly"><div class="wing"></div><div class="wing right"></div></div>';
-        
-        const randomColor = heartColors[Math.floor(Math.random() * heartColors.length)];
-        container.querySelectorAll('.wing').forEach(w => {
-          w.style.background = `linear-gradient(135deg, ${randomColor}, #fff)`;
-          w.style.boxShadow = `0 0 8px ${randomColor}`;
-        });
-
-        container.style.left = clickX + 'px';
-        container.style.top = clickY + 'px';
-        butterflyRevealShield.appendChild(container);
-
-        gsap.to(container, {
-          x: (Math.random() * 400 - 200),
-          y: -(Math.random() * 350 + 150),
-          rotation: Math.random() * 360 - 180,
-          scale: Math.random() * 0.6 + 0.5,
-          duration: Math.random() * 1.2 + 1.2,
-          ease: "power1.out",
-          onComplete: () => container.remove()
-        });
+      for (let b = 0; b < 18; b++) {
+        const structuralColor = colorSpectrum[Math.floor(Math.random() * colorSpectrum.length)];
+        canvasParticlesArray.push(new BurstButterfly(absoluteX, absoluteY, structuralColor));
       }
 
       gsap.to(butterflyRevealShield, {
         opacity: 0,
-        y: 30,
-        scale: 0.95,
-        duration: 0.8,
+        y: 20,
+        scale: 0.96,
+        duration: 0.6,
         ease: "power3.inOut",
         onComplete: () => {
           butterflyRevealShield.remove();
           hiddenMuhurthamDetails.classList.remove('hidden');
           gsap.fromTo(hiddenMuhurthamDetails, 
-            { opacity: 0, y: -20, scale: 0.97 },
-            { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "back.out(1.2)" }
+            { opacity: 0, y: -15, scale: 0.98 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "back.out(1.1)" }
           );
         }
       });
@@ -772,11 +760,11 @@
       gsap.registerPlugin(ScrollTrigger);
       gsap.utils.toArray('.scroll-anim-item').forEach((block) => {
         gsap.fromTo(block, 
-          { opacity: 0, y: 30, scale: 0.98 },
+          { opacity: 0, y: 20, scale: 0.99 },
           {
-            opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power2.out",
+            opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out",
             scrollTrigger: {
-              trigger: block, start: "top 90%", toggleActions: "play none none none"
+              trigger: block, start: "top 92%", toggleActions: "play none none none"
             }
           }
         );
