@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth w-full m-0 p-0 overflow-x-hidden" style="background-color: #150002;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Royal Union - Lakshmanan & Divya Bharathi</title>
+  
+  <!-- Tailwind CSS Core Engine -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Premium Cinematic Typography Engines -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght=700;900&family=Marcellus&family=Playfair+Display:ital,wght=0,400..900;1,400..900&family=Great+Vibes&display=swap" rel="stylesheet">
+  
+  <!-- GSAP Component Animation Engines -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- FontAwesome Icon Support -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroonDeep: '#2D0003',
+            crimsonFestive: '#66000B',
+            royalGold: '#C5A023',
+            goldBright: '#FCD116',
+            marigoldOrange: '#FF7F00',
+            haldiYellow: '#FFC800',
+            jasmineWhite: '#F7F5F0',
+            mangoLeaf: '#144510',
+            creamGlow: '#FFFDF2',
+            velvetRed: '#190002',
+          },
+          fontFamily: {
+            royal: ['"Marcellus"', 'serif'],
+            accent: ['"Cinzel Decorative"', 'serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            cursive: ['"Great Vibes"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #150002 !important;
+    }
+
+    .royal-gold-solid-text {
+      color: #FCD116;
+      text-shadow: 0px 3px 8px rgba(0, 0, 0, 0.9), 0px 0px 15px rgba(252, 209, 22, 0.5);
+    }
+
+    .border-royal-double {
+      border: 6px double #C5A023;
+    }
+
+    @keyframes spin-mandala {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .animate-mandala-slow {
+      animation: spin-mandala 90s linear infinite;
+    }
+
+    .luxury-damask-bg {
+      background-color: #FFFDF2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 15c-2.5 0-4.5-2-4.5-4.5S27.5 6 30 6s4.5 2 4.5 4.5S32.5 15 30 15zm0 30c-2.5 0-4.5-2-4.5-4.5S27.5 36 30 36s4.5 2 4.5 4.5S32.5 45 30 45zm15-15c0-2.5-2-4.5-4.5-4.5S36 27.5 36 30s2 4.5 4.5 4.5S45 32.5 45 30zM15 30c0-2.5-2-4.5-4.5-4.5S6 27.5 6 30s2 4.5 4.5 4.5S15 32.5 15 30z' fill='%23C5A023' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 10%, #FCD116 60%, transparent 100%);
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .butterfly-container {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1000;
+      perspective: 500px;
+    }
+    .butterfly {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      transform-style: preserve-3d;
+    }
+    .wing {
+      position: absolute;
+      width: 16px;
+      height: 24px;
+      border-radius: 50% 50% 20% 40%;
+      background: linear-gradient(135deg, #E11D48, #FF7F00);
+      box-shadow: 0 0 8px rgba(225, 29, 72, 0.7);
+      transform-origin: right center;
+      animation: flap-left 0.15s infinite ease-in-out alternate;
+    }
+    .wing.right {
+      left: 16px;
+      border-radius: 50% 50% 40% 20%;
+      transform-origin: left center;
+      animation: flap-right 0.15s infinite ease-in-out alternate;
+    }
+    @keyframes flap-left {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(65deg); }
+    }
+    @keyframes flap-right {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(-65deg); }
+    }
+
+    .flying-heart {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .gsap-animate-target {
+      will-change: transform, opacity;
+    }
+  </style>
+</head>
+
+<body class="text-stone-800 font-royal overflow-x-hidden m-0 p-0 select-none w-full min-h-screen">
+
+  <!-- SYSTEM FALLBACK LEAF CANVAS FLUID LAYER -->
+  <canvas id="floral-maxima-canvas" class="fixed inset-0 pointer-events-none z-40 w-full h-full"></canvas>
+
+  <!-- DIWALI SPARKLE OPENING LOADING SCREEN OVERLAY -->
+  <div id="welcome-gate" class="fixed inset-0 z-50 bg-[#150002] flex flex-col items-center justify-center text-center p-6 h-full w-full overflow-hidden">
+    <div id="sparkle-fountain-box" class="absolute inset-0 pointer-events-none"></div>
+
+    <div id="welcome-center-panel" class="relative z-10 space-y-6 max-w-2xl px-4 opacity-0">
+      <div id="welcome-om" class="inline-block mb-1">
+        <i class="fa-solid fa-om text-royalGold text-4xl drop-shadow-[0_0_15px_#FCD116]"></i>
+      </div>
+      <h1 id="welcome-title" class="font-cursive text-5xl md:text-7xl text-goldBright tracking-wide drop-shadow-[0_4px_15px_rgba(252,209,22,0.4)]">
+        Heartly Welcomes You
+      </h1>
+      <p id="welcome-text" class="font-serif italic text-creamGlow text-lg md:text-2xl opacity-90 max-w-xl mx-auto leading-relaxed">
+        "To the celebration of destiny, pure cosmic horizons, and eternal family harmony."
+      </p>
+      
+      <div id="welcome-btn-wrap" class="pt-6">
+        <button id="gate-open-trigger" class="relative inline-flex items-center justify-center px-10 py-4 font-accent text-sm tracking-widest font-black text-maroonDeep bg-gradient-to-r from-goldBright via-royalGold to-goldBright rounded-full shadow-[0_0_35px_rgba(252,209,22,0.6)] border-2 border-white/40 focus:outline-none transition-transform active:scale-95">
+          ENTER CELEBRATION
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING SFX CONTROL CORE -->
+  <div id="audio-dashboard" class="fixed bottom-6 right-6 z-45 hidden">
+    <button id="sfx-toggle-btn" class="bg-royalGold hover:bg-goldBright text-maroonDeep w-12 h-12 rounded-full flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.5)] border border-white/20 focus:outline-none">
+      <i id="sfx-icon" class="fa-solid fa-volume-high text-lg"></i>
+    </button>
+  </div>
+
+  <!-- MAIN SCROLLABLE CONTAINER -->
+  <main id="invitation-scroll-deck" class="w-full relative flex flex-col min-h-screen hidden opacity-0 luxury-damask-bg">
+    
+    <!-- TOP BANNER HERO PANEL -->
+    <div id="hero-banner-pane" class="w-full bg-[#1F0002] text-white border-b-[6px] border-royalGold relative p-6 py-12 md:p-16 z-20 shadow-xl overflow-hidden shrink-0">
+      
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center z-0">
+        <div class="w-[600px] h-[600px] md:w-[900px] md:h-[900px] bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=20')] bg-cover rounded-full animate-mandala-slow"></div>
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto w-full space-y-8 text-center">
+        <div class="pt-2">
+          <div class="inline-block border-b-[3px] border-royalGold/40 pb-2">
+            <span class="font-royal font-black text-goldBright text-xl md:text-3xl tracking-widest block">THE ROYAL WEDDING</span>
+          </div>
+        </div>
+
+        <!-- HIGH CONTRAST MATRIMONIAL BANNER MODULE CARD -->
+        <div class="border-royal-double rounded-[32px] p-6 md:p-12 bg-gradient-to-br from-[#380004] to-[#120002] space-y-8 shadow-2xl relative max-w-2xl mx-auto">
+          <div class="absolute inset-0 border border-royalGold/10 m-2 pointer-events-none rounded-[26px]"></div>
+
+          <!-- Groom Component -->
+          <div class="space-y-1">
+            <span class="text-[10px] md:text-sm uppercase tracking-widest text-royalGold font-accent block font-bold">The Groom</span>
+            <h3 class="font-serif text-3xl md:text-6xl royal-gold-solid-text font-black tracking-wide">Lakshmanan</h3>
+            <p class="font-serif text-xs md:text-base text-creamGlow/80 italic font-medium">B.Tech, Principal AI System Architect</p>
+          </div>
+
+          <!-- DYNAMIC MULTI-COLOR HEART BURST TRIGGER -->
+          <div class="flex items-center justify-center space-x-4 my-4 relative">
+            <div class="h-[1px] bg-gradient-to-r from-transparent to-royalGold w-20 md:w-32"></div>
+            <button id="royal-heart-trigger" class="w-16 h-16 flex flex-col items-center justify-center bg-gradient-to-br from-crimsonFestive to-maroonDeep rounded-full border-2 border-goldBright shadow-[0_0_20px_rgba(252,209,22,0.6)] focus:outline-none transition-transform active:scale-90 z-40 group cursor-pointer">
+              <i class="fa-solid fa-heart text-goldBright text-xl group-hover:scale-110 transition-transform animate-pulse"></i>
+              <span class="text-[7px] text-white/80 font-black tracking-tighter uppercase block -mt-0.5">TAP CLR</span>
+            </button>
+            <div class="h-[1px] bg-gradient-to-l from-transparent to-royalGold w-20 md:w-32"></div>
+          </div>
+
+          <!-- Bride Component -->
+          <div class="space-y-1">
+            <span class="text-[10px] md:text-sm uppercase tracking-widest text-royalGold font-accent block font-bold">The Bride</span>
+            <h3 class="font-serif text-3xl md:text-6xl royal-gold-solid-text font-black tracking-wide">Divya Bharathi</h3>
+            <p class="font-serif text-xs md:text-base text-creamGlow/80 italic font-medium">MBA, Chief Creative Director</p>
+          </div>
+        </div>
+
+        <!-- Countdown Module Core Container -->
+        <div class="bg-[#120002]/90 border border-royalGold/30 rounded-2xl p-4 shadow-xl max-w-sm mx-auto">
+          <h4 class="font-accent text-[10px] text-goldBright uppercase tracking-widest font-black mb-2.5">Auspicious Muhurtham Countdown</h4>
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2">
+            <div class="bg-[#380004] rounded-lg p-2 flex flex-col items-center justify-center border border-royalGold/20">
+              <span id="timer-days" class="font-serif text-xl md:text-2xl font-black text-goldBright">00</span>
+              <span class="text-[8px] font-royal uppercase tracking-widest text-stone-300">Days</span>
+            </div>
+            <div class="bg-[#380004] rounded-lg p-2 flex flex-col items-center justify-center border border-royalGold/20">
+              <span id="timer-hours" class="font-serif text-xl md:text-2xl font-black text-goldBright">00</span>
+              <span class="text-[8px] font-royal uppercase tracking-widest text-stone-300">Hours</span>
+            </div>
+            <div class="bg-[#380004] rounded-lg p-2 flex flex-col items-center justify-center border border-royalGold/20">
+              <span id="timer-mins" class="font-serif text-xl md:text-2xl font-black text-goldBright">00</span>
+              <span class="text-[8px] font-royal uppercase tracking-widest text-stone-300">Mins</span>
+            </div>
+            <div class="bg-[#380004] rounded-lg p-2 flex flex-col items-center justify-center border border-royalGold/20">
+              <span id="timer-secs" class="font-serif text-xl md:text-2xl font-black text-goldBright">00</span>
+              <span class="text-[8px] font-royal uppercase tracking-widest text-stone-300">Secs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN SCROLL FEED CONTENT LAYER -->
+    <div class="w-full relative flex flex-col items-center p-4 md:p-8 xl:p-12 space-y-12 max-w-4xl mx-auto">
+      
+      <!-- Garland Ceiling Layer -->
+      <div class="absolute top-0 left-0 right-0 h-12 flex justify-between pointer-events-none opacity-90 z-30 overflow-hidden">
+        <script>
+          for(let k=0; k<35; k++){
+            document.write(`
+              <svg class="w-8 h-12 fill-mangoLeaf drop-shadow shrink-0" viewBox="0 0 100 120">
+                <path d="M50,0 C25,25 15,55 15,85 C15,105 30,115 50,115 C70,115 85,105 85,85 C85,55 75,25 50,0 Z"/>
+                <circle cx="50" cy="108" r="9" fill="#FF7F00" />
+              </svg>
+            `);
+          }
+        </script>
+      </div>
+
+      <!-- FAMILY LINEAGE MATRIX LAYOUT -->
+      <section class="scroll-anim-item pt-10 text-center space-y-6 w-full max-w-2xl">
+        <div class="bg-white/95 border border-royalGold/20 rounded-2xl p-5 md:p-8 shadow-md">
+          <p class="font-accent text-[10px] md:text-xs text-crimsonFestive tracking-widest uppercase mb-3 font-black">With the Sacred Blessings of Ancestors</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-stone-800 text-xs md:text-sm">
+            <div class="pb-3 md:pb-0 border-b md:border-b-0 md:border-r border-royalGold/20 md:pr-4">
+              <p class="font-serif font-bold text-base text-stone-900">Late Smt. Lakshmi & Shri Natarajan</p>
+              <p class="text-[10px] text-stone-500 italic mt-0.5">(Grandparents of the Groom)</p>
+            </div>
+            <div class="md:pl-4">
+              <p class="font-serif font-bold text-base text-stone-900">Late Smt. Saraswathi & Shri Ramakrishnan</p>
+              <p class="text-[10px] text-stone-500 italic mt-0.5">(Grandparents of the Bride)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/95 border border-royalGold/20 rounded-2xl p-5 md:p-8 shadow-md">
+          <p class="font-accent text-[10px] md:text-xs text-crimsonFestive tracking-widest uppercase mb-4 font-black">Welcoming Families & Parents</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div class="pb-3 md:pb-0">
+              <p class="text-[10px] text-marigoldOrange font-black uppercase tracking-widest">Groom's Parents</p>
+              <p class="font-serif text-lg font-black text-stone-900 mt-0.5">Smt. Valli & Shri Baskar</p>
+            </div>
+            <div class="border-t md:border-t-0 pt-3 md:pt-0 md:border-l border-royalGold/20">
+              <p class="text-[10px] text-marigoldOrange font-black uppercase tracking-widest">Bride's Parents</p>
+              <p class="font-serif text-lg font-black text-stone-900 mt-0.5">Smt. Lara Croft & Shri James Bond</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SACRED EVENT SCHEDULE MATRIX -->
+      <section class="space-y-6 w-full max-w-2xl">
+        <div class="scroll-anim-item text-center mb-6">
+          <span class="text-xs font-accent uppercase tracking-widest text-crimsonFestive font-bold">The Auspicious Schedule</span>
+          <h2 class="font-serif text-2xl md:text-4xl font-black text-stone-900 mt-0.5">Ceremonial Timeline</h2>
+          <div class="w-16 h-[3px] bg-royalGold mx-auto mt-2 rounded-full"></div>
+        </div>
+
+        <!-- Nalangu Card Module -->
+        <div class="scroll-anim-item bg-white/95 border border-royalGold/20 rounded-2xl p-5 md:p-6 shadow-md space-y-2">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-full bg-haldiYellow/20 flex items-center justify-center text-amber-700 font-bold border border-haldiYellow/30 shrink-0"><i class="fa-solid fa-leaf text-lg"></i></div>
+            <div>
+              <h3 class="font-serif font-black text-lg md:text-xl text-stone-900">1. Nalangu Ceremonies</h3>
+              <p class="text-[10px] text-mangoLeaf font-bold uppercase tracking-widest">Sandalwood & Auspicious Turmeric Purification</p>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-stone-600 leading-relaxed font-royal">Anointing the couple with pure hand-ground turmeric powder pastes and cooling sandalwood configurations.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs md:text-sm border-t border-stone-100 pt-3 gap-2">
+            <p class="font-bold text-stone-800"><i class="fa-regular fa-calendar-check mr-1 text-marigoldOrange text-base"></i> Nov 23, 2026 (09:30 AM Onwards)</p>
+            <span class="bg-amber-50 text-amber-950 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase border border-amber-200">Dress: Traditional Yellow Matrix</span>
+          </div>
+        </div>
+
+        <!-- Sangeet Card Module -->
+        <div class="scroll-anim-item bg-white/95 border border-royalGold/20 rounded-2xl p-5 md:p-6 shadow-md space-y-2">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-full bg-crimsonFestive/10 flex items-center justify-center text-crimsonFestive font-bold border border-crimsonFestive/20 shrink-0"><i class="fa-solid fa-music text-lg"></i></div>
+            <div>
+              <h3 class="font-serif font-black text-lg md:text-xl text-stone-900">2. Sangeet & Mehendi Evening</h3>
+              <p class="text-[10px] text-crimsonFestive font-bold uppercase tracking-widest">Coastal Rhythms & Henna Shading</p>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-stone-600 leading-relaxed font-royal">A beautiful, live musical evening filled with coastal breeze rhythms and coordinated family dances.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs md:text-sm border-t border-stone-100 pt-3 gap-2">
+            <p class="font-bold text-stone-800"><i class="fa-regular fa-calendar-check mr-1 text-marigoldOrange text-base"></i> Nov 23, 2026 (06:30 PM Onwards)</p>
+            <span class="bg-pink-50 text-pink-950 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase border border-pink-200">Dress: Vibrant Luxury Styles</span>
+          </div>
+        </div>
+
+        <!-- ELEGANT WAND REVELATION SHIELD MODULE -->
+        <div class="scroll-anim-item bg-white border-4 border-crimsonFestive rounded-2xl p-6 md:p-8 shadow-xl relative overflow-hidden min-h-[250px] flex flex-col justify-center transition-all duration-500">
+          
+          <!-- Hidden Information Panel -->
+          <div id="hidden-muhurtham-details" class="space-y-4 opacity-0 scale-95 hidden transition-all duration-700">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 rounded-full bg-crimsonFestive/10 flex items-center justify-center text-crimsonFestive font-bold border border-crimsonFestive/30 shrink-0"><i class="fa-solid fa-fire text-lg"></i></div>
+              <div>
+                <h3 class="font-serif font-black text-xl md:text-2xl text-crimsonFestive">3. Kalyana Mahotsavam</h3>
+                <p class="text-[10px] text-mangoLeaf font-bold uppercase tracking-widest">Mangalya Dharanam & Seven Vows</p>
+              </div>
+            </div>
+            
+            <div class="space-y-2 text-xs md:text-base text-stone-800 font-royal bg-stone-50 p-4 rounded-xl border border-stone-200 shadow-inner">
+              <p><strong>Holy Muhurtham Frame:</strong> Evening 07:15 PM to 08:30 PM</p>
+              <p><strong>Auspicious Lagna:</strong> <span class="bg-crimsonFestive text-white font-bold px-2 py-0.5 rounded text-xs ml-1">Kumba Lagnam</span></p>
+              <p><strong>Sacred Date Slot:</strong> Tuesday, November 24, 2026</p>
+            </div>
+            
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sacred+Muhurtham+-+Lakshmanan+%26+Divya+Bharathi&dates=20261124T134500Z/20261124T183000Z&location=The+Grand+Pavilion,+ECR+Beach,+Chennai" target="_blank" class="block text-center text-xs md:text-sm font-bold py-3.5 bg-crimsonFestive/10 text-crimsonFestive border border-crimsonFestive/30 rounded-lg shadow-sm hover:bg-crimsonFestive hover:text-white transition-colors">
+              <i class="fa-brands fa-google mr-1"></i> Sync Muhurtham to Google Calendar
+            </a>
+          </div>
+
+          <!-- Magical Mystical Wand Guard Layer -->
+          <div id="butterfly-reveal-shield" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-gradient-to-br from-velvetRed to-maroonDeep cursor-pointer transition-all duration-500">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(252,209,22,0.2)_0%,transparent_70%)] animate-pulse"></div>
+            
+            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-royalGold to-goldBright flex items-center justify-center shadow-[0_0_25px_rgba(252,209,22,0.7)] relative">
+              <i class="fa-solid fa-wand-magic-sparkles text-maroonDeep text-2xl animate-bounce"></i>
+            </div>
+            
+            <div class="text-center mt-4 px-4">
+              <h3 class="font-serif text-base md:text-lg font-black text-goldBright tracking-widest uppercase">Tap to Unlock Muhurtham</h3>
+              <p class="text-[10px] text-stone-300 font-royal font-bold mt-1 tracking-wider uppercase">Experience the multi-color butterfly blast</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feast Card Module -->
+        <div class="scroll-anim-item bg-white/95 border border-royalGold/20 rounded-2xl p-5 md:p-6 shadow-md space-y-2">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-full bg-stone-900/10 flex items-center justify-center text-stone-900 font-bold border border-stone-300 shrink-0"><i class="fa-solid fa-seedling text-lg"></i></div>
+            <div>
+              <h3 class="font-serif font-black text-lg md:text-xl text-stone-900">4. Grand Feast & Reception</h3>
+              <p class="text-[10px] text-stone-600 font-bold uppercase tracking-widest">Authentic Coastal Banana Leaf Dinner Banquet</p>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-stone-600 leading-relaxed font-royal">Relish an outstanding traditional South Indian Banana Leaf luxury feast post completion of vows.</p>
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs md:text-sm border-t border-stone-100 pt-3 gap-2">
+            <p class="font-bold text-stone-800"><i class="fa-regular fa-calendar-check mr-1 text-marigoldOrange text-base"></i> Nov 24, 2026 (08:30 PM Onwards)</p>
+            <span class="bg-stone-900 text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase">Dress: Grand Wedding Attire</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- GEOGRAPHIC MAP DESTINATION CARD -->
+      <section id="destination-deck" class="scroll-anim-item py-8 px-5 bg-[#FAF1D6] border-y-4 border-royalGold/40 relative w-full max-w-2xl rounded-2xl text-center space-y-4">
+        <span class="text-[10px] md:text-xs font-accent uppercase tracking-widest text-mangoLeaf font-bold">The Destination Pavilion</span>
+        <h2 class="font-serif text-2xl md:text-4xl font-black text-stone-900">The Grand Pavilion</h2>
+
+        <div class="space-y-2 max-w-md mx-auto pt-2 font-royal bg-white/60 p-5 rounded-xl border border-royalGold/10">
+          <p class="font-serif text-xl font-black text-crimsonFestive">ECR Beach Road</p>
+          <p class="text-xs md:text-sm text-stone-800 leading-relaxed font-bold">
+            The Grand Pavilion, ECR Beach Road, Thiruvanmiyur,<br>Chennai, Tamil Nadu - 600041
+          </p>
+        </div>
+
+        <div class="pt-2">
+          <a href="https://maps.google.com/?q=ECR+Beach+Chennai" target="_blank" class="inline-flex items-center space-x-2 bg-maroonDeep text-white text-xs font-black px-8 py-4 rounded-full shadow-md border border-royalGold/30 hover:bg-black transition-colors">
+            <i class="fa-solid fa-map-location-dot text-goldBright text-base"></i>
+            <span class="tracking-wider uppercase text-[10px] md:text-xs">Launch GPS Route Map</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- RSVP Registry Section -->
+      <section class="scroll-anim-item py-6 px-5 bg-white border-2 border-royalGold/20 relative z-10 rounded-2xl w-full max-w-2xl shadow-lg">
+        <div class="text-center mb-4">
+          <span class="text-[9px] font-accent uppercase tracking-widest text-crimsonFestive font-bold">Attendance Registry</span>
+          <h2 class="font-serif text-xl md:text-2xl font-black text-stone-900">Honour Us With RSVP</h2>
+        </div>
+
+        <form id="rsvp-interactive-form" class="space-y-4 font-royal text-xs md:text-sm">
+          <div>
+            <label class="block font-bold text-stone-700 mb-1" for="input-name">Your Full Name *</label>
+            <input type="text" id="input-name" required class="w-full bg-white border border-stone-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-1 focus:ring-royalGold" placeholder="Enter guest name">
+          </div>
+
+          <div>
+            <label class="block font-bold text-stone-700 mb-1" for="select-count">Total Accompanying Members *</label>
+            <select id="select-count" required class="w-full bg-white border border-stone-300 rounded-lg px-4 py-3 focus:outline-none">
+              <option value="1">Just Me (1 Person)</option>
+              <option value="2">2 Members</option>
+              <option value="3">3 Members</option>
+              <option value="4">4 Members</option>
+              <option value="5">5+ Extended Entourage</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full mt-2 bg-maroonDeep text-white text-xs font-black py-3.5 px-4 rounded-lg shadow uppercase tracking-widest border border-royalGold/30 hover:bg-black transition-colors">
+            Submit RSVP Confirmation
+          </button>
+        </form>
+
+        <div id="rsvp-success-banner" class="hidden mt-3 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs p-3 rounded-lg text-center font-bold">
+          <i class="fa-solid fa-circle-check mr-1 text-mangoLeaf text-sm"></i> Response registered successfully within local storage.
+        </div>
+      </section>
+
+      <!-- BRAND FOOTER STRUCTURAL PANEL -->
+      <footer class="w-full max-w-2xl pt-4 pb-2 text-center relative z-20">
+        <div class="bg-gradient-to-b from-[#380004] to-[#120002] border-royal-double rounded-[24px] p-6 text-white space-y-3 shadow-2xl">
+          <p class="font-accent text-[10px] md:text-xs text-goldBright tracking-widest uppercase font-black">The Unbreakable Auspicious Match</p>
+          <p class="font-serif text-[11px] md:text-sm italic text-creamGlow/70 max-w-md mx-auto">
+            "Unified planetary paths and synchronized hearts upon the coastal sand borders of Chennai."
+          </p>
+          
+          <div class="h-[1px] bg-royalGold/20 w-32 mx-auto my-2"></div>
+          
+          <p class="font-royal text-[9px] text-stone-400 tracking-widest uppercase">
+            © 2026 LAKSHMANAN & DIVYA BHARATHI. ALL RIGHTS RESERVED.
+          </p>
+          
+          <p class="font-royal text-xs text-stone-300 font-bold pt-1">
+            Designed & Engineered with Perfection by <span class="text-goldBright tracking-widest font-black block sm:inline mt-0.5 sm:mt-0 font-accent">MARZOFT TECHNOLOGIES</span>
+          </p>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    let sfxEnabled = true;
+    let fallbackOscillatorCtx = null;
+    let lastWidthOrientation = window.innerWidth;
+    const heartColors = ['#E11D48', '#EC4899', '#D946EF', '#A855F7', '#FCD116', '#FF7F00'];
+
+    function compileSafeSFXChime(pitch, type, longevity) {
+      if (!sfxEnabled) return;
+      try {
+        const NativeAudioKit = window.AudioContext || window.webkitAudioContext;
+        if (!NativeAudioKit) return;
+        if (!fallbackOscillatorCtx) fallbackOscillatorCtx = new NativeAudioKit();
+        if (fallbackOscillatorCtx.state === 'suspended') fallbackOscillatorCtx.resume();
+
+        const oscillator = fallbackOscillatorCtx.createOscillator();
+        const amplitudeGain = fallbackOscillatorCtx.createGain();
+        
+        oscillator.type = type || 'sine';
+        oscillator.frequency.setValueAtTime(pitch, fallbackOscillatorCtx.currentTime);
+        amplitudeGain.gain.setValueAtTime(0.12, fallbackOscillatorCtx.currentTime);
+        amplitudeGain.gain.exponentialRampToValueAtTime(0.001, fallbackOscillatorCtx.currentTime + longevity);
+        
+        oscillator.connect(amplitudeGain);
+        amplitudeGain.connect(fallbackOscillatorCtx.destination);
+        oscillator.start();
+        oscillator.stop(fallbackOscillatorCtx.currentTime + longevity);
+      } catch (e) {}
+    }
+
+    // SPARKLE LOAD OVERLAY SCREEN
+    const sparkleBox = document.getElementById('sparkle-fountain-box');
+    let sparkleInterval;
+
+    function spawnSparkleParticle() {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      const startX = window.innerWidth / 2;
+      const startY = window.innerHeight * 0.75;
+      
+      const size = Math.random() * 5 + 2.5;
+      sparkle.style.width = size + 'px';
+      sparkle.style.height = size + 'px';
+      sparkle.style.left = startX + 'px';
+      sparkle.style.top = startY + 'px';
+      
+      sparkleBox.appendChild(sparkle);
+      
+      const angle = (Math.random() * -Math.PI) - 0.2;
+      const speed = Math.random() * 12 + 4;
+      const targetX = startX + Math.cos(angle) * (speed * 22);
+      const targetY = startY + Math.sin(angle) * (speed * 22) + (Math.random() * 70);
+
+      gsap.to(sparkle, {
+        x: targetX - startX,
+        y: targetY - startY,
+        opacity: 0,
+        scale: 0.1,
+        duration: Math.random() * 1.0 + 0.5,
+        ease: "power1.out",
+        onComplete: () => sparkle.remove()
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      sparkleInterval = setInterval(spawnSparkleParticle, 30);
+
+      gsap.timeline()
+        .to("#welcome-center-panel", { opacity: 1, duration: 0.4 })
+        .fromTo("#welcome-om", { opacity: 0, y: -40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 1, ease: "back.out(1.7)" })
+        .fromTo("#welcome-title", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "power4.out" }, "-=0.6")
+        .fromTo("#welcome-text", { opacity: 0, scale: 0.95 }, { opacity: 0.9, scale: 1, duration: 1.4, ease: "power2.out" }, "-=0.8")
+        .fromTo("#welcome-btn-wrap", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, "-=0.8");
+    });
+
+    const floralCanvas = document.getElementById('floral-maxima-canvas');
+    const floralCtx = floralCanvas.getContext('2d');
+    let dynamicPetalPool = [];
+
+    function resizeFloralCanvasFrame() {
+      floralCanvas.width = window.innerWidth;
+      floralCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== lastWidthOrientation) {
+        lastWidthOrientation = window.innerWidth;
+        resizeFloralCanvasFrame();
+      }
+    });
+
+    class ElegantVividPetal {
+      constructor() {
+        this.rebuildPetalState();
+        this.y = Math.random() * -floralCanvas.height;
+      }
+      rebuildPetalState() {
+        this.x = Math.random() * floralCanvas.width;
+        this.y = -20;
+        this.size = Math.random() * 8 + 5;
+        this.vY = Math.random() * 1.0 + 0.6;
+        this.vX = Math.random() * 1.2 - 0.6;
+        this.rotation = Math.random() * 360;
+        this.rSpeed = Math.random() * 1.5 - 0.75;
+        this.swingTimeline = Math.random() * 100;
+        this.swingSpeed = Math.random() * 0.02 + 0.01;
+        this.color = Math.random() < 0.5 ? '#FF7F00' : '#FFC800';
+      }
+      update() {
+        this.y += this.vY;
+        this.swingTimeline += this.swingSpeed;
+        this.x += this.vX + Math.sin(this.swingTimeline) * 0.3;
+        this.rotation += this.rSpeed;
+        if (this.y > floralCanvas.height + 20) this.rebuildPetalState();
+      }
+      draw() {
+        floralCtx.save();
+        floralCtx.translate(this.x, this.y);
+        floralCtx.rotate((this.rotation * Math.PI) / 180);
+        floralCtx.fillStyle = this.color;
+        floralCtx.beginPath();
+        floralCtx.moveTo(0, 0);
+        floralCtx.quadraticCurveTo(-this.size, this.size/1.5, 0, this.size);
+        floralCtx.quadraticCurveTo(this.size, this.size/1.5, 0, 0);
+        floralCtx.fill();
+        floralCtx.restore();
+      }
+    }
+
+    function loopFloralFrameRender() {
+      floralCtx.clearRect(0, 0, floralCanvas.width, floralCanvas.height);
+      for (let i = 0; i < dynamicPetalPool.length; i++) {
+        dynamicPetalPool[i].update();
+        dynamicPetalPool[i].draw();
+      }
+      requestAnimationFrame(loopFloralFrameRender);
+    }
+
+    const gateOpenBtn = document.getElementById('gate-open-trigger');
+    const welcomeGateShield = document.getElementById('welcome-gate');
+    const mainInvitationScroller = document.getElementById('invitation-scroll-deck');
+    const audioDashboardWidget = document.getElementById('audio-dashboard');
+
+    gateOpenBtn.addEventListener('click', () => {
+      clearInterval(sparkleInterval);
+      compileSafeSFXChime(523.25, 'sine', 1.0);
+
+      resizeFloralCanvasFrame();
+      dynamicPetalPool = Array.from({ length: 30 }, () => new ElegantVividPetal());
+      loopFloralFrameRender();
+
+      // Show layout invisibly first to eliminate viewport jumping
+      mainInvitationScroller.classList.remove('hidden');
+      audioDashboardWidget.classList.remove('hidden');
+
+      // Seamless swap sequence to ensure zero white-flash flickering
+      gsap.timeline({
+        onComplete: () => {
+          welcomeGateShield.style.display = 'none';
+          activateGSAPScrollAnimations();
+        }
+      })
+      .to(welcomeGateShield, {
+        opacity: 0,
+        y: -30,
+        duration: 0.6,
+        ease: "power2.inOut"
+      })
+      .to(mainInvitationScroller, {
+        opacity: 1,
+        duration: 0.5,
+        ease: "power1.out"
+      }, "-=0.3")
+      .fromTo("#hero-banner-pane", { 
+        y: 30,
+        opacity: 0
+      }, { 
+        y: 0, 
+        opacity: 1, 
+        duration: 0.7, 
+        ease: "power3.out" 
+      }, "-=0.4");
+    });
+
+    const royalHeartTrigger = document.getElementById('royal-heart-trigger');
+    royalHeartTrigger.addEventListener('click', () => {
+      compileSafeSFXChime(587.33, 'triangle', 0.6);
+      
+      const rect = royalHeartTrigger.getBoundingClientRect();
+      const clickX = rect.left + (rect.width / 2);
+      const clickY = rect.top + (rect.height / 2) + window.scrollY;
+
+      for (let i = 0; i < 14; i++) {
+        const container = document.createElement('div');
+        container.className = 'butterfly-container';
+        container.innerHTML = '<div class="butterfly"><div class="wing"></div><div class="wing right"></div></div>';
+        
+        const randomColor = heartColors[Math.floor(Math.random() * heartColors.length)];
+        container.querySelectorAll('.wing').forEach(w => {
+          w.style.background = `linear-gradient(135deg, ${randomColor}, #FFFDF2)`;
+          w.style.boxShadow = `0 0 10px ${randomColor}`;
+        });
+
+        container.style.left = clickX + 'px';
+        container.style.top = clickY + 'px';
+        document.body.appendChild(container);
+
+        gsap.to(container, {
+          x: (Math.random() * 400 - 200),
+          y: -(Math.random() * 450 + 200),
+          rotation: (Math.random() * 360 - 180),
+          scale: (Math.random() * 0.7 + 0.5),
+          opacity: 0,
+          duration: Math.random() * 1.5 + 1.5,
+          ease: "power2.out",
+          onComplete: () => container.remove()
+        });
+      }
+
+      for (let j = 0; j < 20; j++) {
+        const heart = document.createElement('i');
+        const assignedColor = heartColors[Math.floor(Math.random() * heartColors.length)];
+        
+        heart.className = 'fa-solid fa-heart flying-heart text-lg md:text-xl';
+        heart.style.color = assignedColor;
+        heart.style.filter = `drop-shadow(0 0 8px ${assignedColor})`;
+        heart.style.left = clickX + 'px';
+        heart.style.top = clickY + 'px';
+        document.body.appendChild(heart);
+
+        gsap.to(heart, {
+          x: (Math.random() * 450 - 225),
+          y: -(Math.random() * 400 + 250),
+          scale: Math.random() * 1.4 + 0.6,
+          rotation: Math.random() * 120 - 60,
+          opacity: 0,
+          duration: Math.random() * 1.2 + 1.2,
+          ease: "power1.out",
+          onComplete: () => heart.remove()
+        });
+      }
+    });
+
+    const butterflyRevealShield = document.getElementById('butterfly-reveal-shield');
+    const hiddenMuhurthamDetails = document.getElementById('hidden-muhurtham-details');
+
+    butterflyRevealShield.addEventListener('click', (event) => {
+      compileSafeSFXChime(659.25, 'triangle', 0.8);
+      
+      const rect = butterflyRevealShield.getBoundingClientRect();
+      const clickX = event.clientX - rect.left;
+      const clickY = event.clientY - rect.top;
+
+      for (let b = 0; b < 16; b++) {
+        const container = document.createElement('div');
+        container.className = 'butterfly-container';
+        container.innerHTML = '<div class="butterfly"><div class="wing"></div><div class="wing right"></div></div>';
+        
+        const randomColor = heartColors[Math.floor(Math.random() * heartColors.length)];
+        container.querySelectorAll('.wing').forEach(w => {
+          w.style.background = `linear-gradient(135deg, ${randomColor}, #fff)`;
+          w.style.boxShadow = `0 0 8px ${randomColor}`;
+        });
+
+        container.style.left = clickX + 'px';
+        container.style.top = clickY + 'px';
+        butterflyRevealShield.appendChild(container);
+
+        gsap.to(container, {
+          x: (Math.random() * 400 - 200),
+          y: -(Math.random() * 350 + 150),
+          rotation: Math.random() * 360 - 180,
+          scale: Math.random() * 0.6 + 0.5,
+          duration: Math.random() * 1.2 + 1.2,
+          ease: "power1.out",
+          onComplete: () => container.remove()
+        });
+      }
+
+      gsap.to(butterflyRevealShield, {
+        opacity: 0,
+        y: 30,
+        scale: 0.95,
+        duration: 0.8,
+        ease: "power3.inOut",
+        onComplete: () => {
+          butterflyRevealShield.remove();
+          hiddenMuhurthamDetails.classList.remove('hidden');
+          gsap.fromTo(hiddenMuhurthamDetails, 
+            { opacity: 0, y: -20, scale: 0.97 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "back.out(1.2)" }
+          );
+        }
+      });
+    });
+
+    const finalTargetDateStamp = new Date("November 24, 2026 19:15:00").getTime();
+    function cycleClockCalculations() {
+      const diff = finalTargetDateStamp - new Date().getTime();
+      if (diff < 0) {
+        document.getElementById("countdown-grid").innerHTML = "<p class='font-serif font-black text-goldBright text-center col-span-4 py-2 uppercase text-[10px] tracking-widest'>Union Commenced!</p>";
+        return;
+      }
+      document.getElementById("timer-days").innerText = Math.floor(diff / 86400000).toString().padStart(2, '0');
+      document.getElementById("timer-hours").innerText = Math.floor((diff % 86400000) / 3600000).toString().padStart(2, '0');
+      document.getElementById("timer-mins").innerText = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0');
+      document.getElementById("timer-secs").innerText = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0');
+    }
+    setInterval(cycleClockCalculations, 1000);
+    cycleClockCalculations();
+
+    function activateGSAPScrollAnimations() {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.scroll-anim-item').forEach((block) => {
+        gsap.fromTo(block, 
+          { opacity: 0, y: 30, scale: 0.98 },
+          {
+            opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power2.out",
+            scrollTrigger: {
+              trigger: block, start: "top 90%", toggleActions: "play none none none"
+            }
+          }
+        );
+      });
+    }
+
+    document.getElementById('rsvp-interactive-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('rsvp-success-banner').classList.remove('hidden');
+    });
+    
+    document.getElementById('sfx-toggle-btn').addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfx-icon').className = sfxEnabled ? "fa-solid fa-volume-high text-lg" : "fa-solid fa-volume-xmark text-lg";
+    });
+  </script>
+</body>
+</html>
